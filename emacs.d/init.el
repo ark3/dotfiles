@@ -59,6 +59,7 @@
   :init
   (setq inhibit-startup-screen t
         initial-scratch-message nil
+        initial-major-mode 'text-mode
         sentence-end-double-space nil
         tab-always-indent 'complete
         ring-bell-function 'ignore)
@@ -427,6 +428,9 @@ Fall back to the buffer name outside of any project."
 (define-key my/leader-map (kbd "j") (cons "jump" my/jump-map))
 (define-key my/jump-map (kbd "j") 'avy-goto-char-timer)
 (define-key my/jump-map (kbd "r") 'jump-to-register)
+(define-key my/jump-map (kbd "s") 'scratch-buffer)
+(define-key my/jump-map (kbd "t") 'scratch-buffer)
+
 
 (define-key my/leader-map (kbd "p") (cons "project" project-prefix-map))
 
@@ -663,7 +667,8 @@ Fall back to the buffer name outside of any project."
          ("\\.mkdn\\'" . markdown-mode)
          ("\\.markdown\\'" . markdown-mode))
   :init (setq markdown-command "pandoc")
-  :config (setq markdown-fontify-code-blocks-natively t))
+  :config (setq markdown-fontify-code-blocks-natively t
+                initial-major-mode 'markdown-mode))
 
 (use-package unfill
   :bind (("M-q" . unfill-toggle)))
