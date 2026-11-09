@@ -573,6 +573,8 @@ Fall back to the buffer name outside of any project."
         mac-function-modifier 'control
         mac-option-modifier 'meta
         mac-command-modifier 'super)
+  (keymap-global-set "<home>" #'move-beginning-of-line)
+  (keymap-global-set "<end>" #'move-end-of-line)
   (exec-path-from-shell-initialize))
 
 (use-package tramp
@@ -1297,26 +1299,20 @@ commands to prune your LSP workspaces."
 ;;; Wrap-up
 
 ;; Save state between sessions
-(setq recentf-exclude `(".gz" ".xz" ".zip" "/elpa/" "/ssh:" "/sudo:"
-                        ,(expand-file-name "straight/build/" user-emacs-directory)
-                        ,(expand-file-name "eln-cache/" user-emacs-directory)
-                        ,(expand-file-name "etc/" user-emacs-directory)
-                        ,(expand-file-name "var/" user-emacs-directory))
-      recentf-max-saved-items 250
+(setopt recentf-exclude `(".gz" ".xz" ".zip" "/elpa/" "/ssh:" "/sudo:"
+                          ,(expand-file-name "straight/build/" user-emacs-directory)
+                          ,(expand-file-name "eln-cache/" user-emacs-directory)
+                          ,(expand-file-name "etc/" user-emacs-directory)
+                          ,(expand-file-name "var/" user-emacs-directory))
+        recentf-max-saved-items 250
+        history-length 10000
+        history-delete-duplicates t
+        savehist-additional-variables '(kill-ring log-edit-comment-ring command-history)
+        savehist-save-minibuffer-history t)
 
-      desktop-restore-frames nil        ; don't restore frame configuration
-      desktop-restore-eager t           ; restore all buffers immediately
-
-      history-length 10000
-      history-delete-duplicates t
-      savehist-save-minibuffer-history t)
-
-(desktop-save-mode 1)
-(savehist-mode 1)                       ; minibuffer history
+(savehist-mode 1)                       ; minibuffer history and extra state above
 (recentf-mode 1)                        ; recently-edited files
 (save-place-mode 1)                     ; cursor location in visited files
-(dolist (symbol '(kill-ring log-edit-comment-ring))
-  (add-to-list 'desktop-globals-to-save symbol))
 
 (message "Loading init file...done (%ss)" (emacs-init-time "%.4f"))
 
