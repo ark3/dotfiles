@@ -23,11 +23,12 @@ fi
 
 # Set up PATH
 paths_to_add=(
-  "$HOME/bin"
   "$HOME/.local/bin"
+  "$HOME/bin"
   "$HOME/go/bin"
   "$HOME/.krew/bin"
   "$HOME/.cargo/bin"
+  "$HOME/.bun/bin"
   "/usr/local/go/bin"
   "/opt/X11/bin"
   "/snap/bin"
