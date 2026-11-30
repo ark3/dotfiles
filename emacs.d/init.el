@@ -232,7 +232,8 @@ Fall back to the buffer name outside of any project."
             (when-let* ((project (project-current)))
               (project-name project)))
           (buffer-name buffer))))
-  (setq tab-bar-tab-name-function #'my/tab-bar-tab-name-project))
+  (setq tab-bar-tab-name-function #'my/tab-bar-tab-name-project)
+  (set-face-attribute 'tab-bar-tab nil :box '(:line-width (8 . 6) :style flat-button)))
 
 (use-package avy
   :bind
@@ -952,6 +953,12 @@ installed its sentinel and filter."
     (interactive)
     (let ((inhibit-read-only t))
       (ansi-color-apply-on-region (point-min) (point-max)))))
+
+(use-package agentpane
+  :straight (agentpane :type git :host github :repo "ark3/agentpane"
+                       :files ("emacs/agentpane.el"))
+  :commands (agentpane-sessions agentpane-new-session agentpane-start-server
+                                agentpane-restart-server))
 
 (use-package magit
   :init (setq-default git-magit-status-fullscreen t)
